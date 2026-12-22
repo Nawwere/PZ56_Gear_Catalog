@@ -4,6 +4,7 @@ const count = document.querySelector("#count");
 const search = document.querySelector("#search");
 const category = document.querySelector("#category");
 const sort = document.querySelector("#sort");
+const rating = document.querySelector("#rating");
 let allProducts = [];
 function renderProducts(items) {
   list.replaceChildren();
@@ -36,6 +37,7 @@ function applyFilters() {
   const query = search.value.trim().toLocaleLowerCase("ru-RU");
   let visible = allProducts.filter((item) => item.name.toLocaleLowerCase("ru-RU").includes(query));
   if (category.value !== "all") visible = visible.filter((item) => item.category === category.value);
+  if (rating.checked) visible = visible.filter((item) => item.rating >= 4.7);
   if (sort.value === "price-asc") visible.sort((a, b) => a.price - b.price);
   if (sort.value === "price-desc") visible.sort((a, b) => b.price - a.price);
   if (sort.value === "name") visible.sort((a, b) => a.name.localeCompare(b.name, "ru"));
@@ -58,4 +60,5 @@ async function loadProducts() {
 search.addEventListener("input", applyFilters);
 category.addEventListener("change", applyFilters);
 sort.addEventListener("change", applyFilters);
+rating.addEventListener("change", applyFilters);
 loadProducts();
