@@ -33,8 +33,8 @@ function renderProducts(items) {
   }
 }
 function applyFilters() {
-  // TODO 1: получите строку поиска (без пробелов по краям, в нижнем регистре).
-  // TODO 2: создайте копию allProducts и отфильтруйте по названию.
+  const query = search.value.trim().toLocaleLowerCase("ru-RU");
+  let visible = allProducts.filter((item) => item.name.toLocaleLowerCase("ru-RU").includes(query));
   // TODO 3: примените фильтр категории, если выбран не 'all'.
   // TODO 4: отсортируйте копию по выбранному режиму (цена ↑/↓, название).
   // TODO 5: вызовите renderProducts и обновите count.
