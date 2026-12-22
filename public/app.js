@@ -36,7 +36,9 @@ function applyFilters() {
   const query = search.value.trim().toLocaleLowerCase("ru-RU");
   let visible = allProducts.filter((item) => item.name.toLocaleLowerCase("ru-RU").includes(query));
   if (category.value !== "all") visible = visible.filter((item) => item.category === category.value);
-  // TODO 4: отсортируйте копию по выбранному режиму (цена ↑/↓, название).
+  if (sort.value === "price-asc") visible.sort((a, b) => a.price - b.price);
+  if (sort.value === "price-desc") visible.sort((a, b) => b.price - a.price);
+  if (sort.value === "name") visible.sort((a, b) => a.name.localeCompare(b.name, "ru"));
   // TODO 5: вызовите renderProducts и обновите count.
 }
 async function loadProducts() {
