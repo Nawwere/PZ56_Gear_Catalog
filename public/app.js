@@ -35,7 +35,7 @@ function renderProducts(items) {
 function applyFilters() {
   const query = search.value.trim().toLocaleLowerCase("ru-RU");
   let visible = allProducts.filter((item) => item.name.toLocaleLowerCase("ru-RU").includes(query));
-  // TODO 3: примените фильтр категории, если выбран не 'all'.
+  if (category.value !== "all") visible = visible.filter((item) => item.category === category.value);
   // TODO 4: отсортируйте копию по выбранному режиму (цена ↑/↓, название).
   // TODO 5: вызовите renderProducts и обновите count.
 }
