@@ -39,7 +39,8 @@ function applyFilters() {
   if (sort.value === "price-asc") visible.sort((a, b) => a.price - b.price);
   if (sort.value === "price-desc") visible.sort((a, b) => b.price - a.price);
   if (sort.value === "name") visible.sort((a, b) => a.name.localeCompare(b.name, "ru"));
-  // TODO 5: вызовите renderProducts и обновите count.
+  renderProducts(visible);
+  count.textContent = "Найдено: " + visible.length;
 }
 async function loadProducts() {
   try {
@@ -48,11 +49,13 @@ async function loadProducts() {
     const data = await response.json();
     allProducts = data.items;
     status.textContent = "Каталог получен с сервера.";
-    // TODO 6: вызовите applyFilters после получения данных.
+    applyFilters();
   } catch (error) {
     status.textContent = "Не удалось загрузить каталог: " + error.message;
     status.classList.add("error");
   }
 }
-// TODO 7: подпишитесь на input у search и change у category и sort.
+search.addEventListener("input", applyFilters);
+category.addEventListener("change", applyFilters);
+sort.addEventListener("change", applyFilters);
 loadProducts();
